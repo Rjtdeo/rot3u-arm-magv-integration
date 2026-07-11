@@ -13,8 +13,12 @@ find_package(example_interfaces REQUIRED)
 add_executable(commander_node src/commander_node.cpp)
 ament_target_dependencies(commander_node rclcpp moveit_ros_planning_interface example_interfaces)
 
+add_executable(pick_place_sequence src/pick_place_sequence.cpp)
+ament_target_dependencies(pick_place_sequence rclcpp example_interfaces)
+
 install(TARGETS
   commander_node
+  pick_place_sequence
   DESTINATION lib/${PROJECT_NAME}
 )
 
